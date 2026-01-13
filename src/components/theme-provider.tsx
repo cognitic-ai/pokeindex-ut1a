@@ -1,5 +1,5 @@
+import * as AC from "@bacons/apple-colors";
 import {
-  DarkTheme,
   DefaultTheme,
   ThemeProvider as RNTheme,
 } from "@react-navigation/native";
@@ -10,8 +10,23 @@ const useScheme =
 
 export function ThemeProvider(props: { children: React.ReactNode }) {
   const colorScheme = useScheme();
+  const dark = colorScheme === "dark";
+
   return (
-    <RNTheme value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+    <RNTheme
+      value={{
+        dark,
+        colors: {
+          primary: AC.systemBlue,
+          notification: AC.systemRed,
+          background: AC.systemGroupedBackground,
+          card: AC.secondarySystemGroupedBackground,
+          text: AC.label,
+          border: AC.separator,
+        },
+        fonts: DefaultTheme.fonts,
+      }}
+    >
       {props.children}
     </RNTheme>
   );

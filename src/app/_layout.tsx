@@ -35,38 +35,38 @@ export default function Layout() {
           <WebTabs.Screen
             name="(index)"
             options={{
-              title: "Home",
-              tabBarIcon: (props) => <MaterialIcons {...props} name="home" />,
+              title: "Pokédex",
+              tabBarIcon: (props) => <MaterialIcons {...props} name="catching-pokemon" />,
             }}
           />
           <WebTabs.Screen
             name="(info)"
             options={{
-              title: "Info",
-              tabBarIcon: (props) => <MaterialIcons {...props} name="info" />,
+              title: "Favorites",
+              tabBarIcon: (props) => <MaterialIcons {...props} name="favorite" />,
             }}
           />
         </WebTabs>
       ) : (
         <NativeTabs>
           <NativeTabs.Trigger name="(index)">
-            <Label>Home</Label>
+            <Label>Pokédex</Label>
             <Icon
               {...Platform.select({
-                ios: { sf: { default: "house", selected: "house.fill" } },
+                ios: { sf: { default: "list.bullet.rectangle", selected: "list.bullet.rectangle.fill" } },
                 default: {
-                  src: <VectorIcon family={MaterialIcons} name="home" />,
+                  src: <VectorIcon family={MaterialIcons} name="catching-pokemon" />,
                 },
               })}
             />
           </NativeTabs.Trigger>
           <NativeTabs.Trigger name="(info)">
-            <Label>Info</Label>
+            <Label>Favorites</Label>
             <Icon
               {...Platform.select({
-                ios: { sf: "cursorarrow.rays" },
+                ios: { sf: { default: "heart", selected: "heart.fill" } },
                 default: {
-                  src: <VectorIcon family={MaterialIcons} name="info" />,
+                  src: <VectorIcon family={MaterialIcons} name="favorite" />,
                 },
               })}
             />
